@@ -1,82 +1,80 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ANTIDOTE Community</title>
-  <script src="/socket.io/socket.io.js"></script>
-  <style>
-    *{box-sizing:border-box} body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:#050711;color:#fff;overflow-x:hidden}
-    .app{display:grid;grid-template-columns:250px 1fr 430px;min-height:100vh;background:radial-gradient(circle at 50% 0,#32106b55,transparent 35%),#050711}
-    .side,.right{background:#0a0f1d;border-color:#1e2840}.side{border-right:1px solid #1e2840;padding:18px;position:sticky;top:0;height:100vh}.right{border-left:1px solid #1e2840;padding:18px;height:100vh;overflow:auto}.logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:24px;margin-bottom:24px}.mark{width:42px;height:42px;background:linear-gradient(135deg,#7c3cff,#d946ef);border-radius:14px;display:grid;place-items:center;box-shadow:0 0 30px #8b5cf666}.purple{color:#a855f7}.section-title{font-size:12px;color:#8b93a7;margin:22px 0 12px;text-transform:uppercase;letter-spacing:.08em}.nav,.room{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;color:#d5d8e5;cursor:pointer;transition:.2s}.nav:hover,.room:hover,.nav.active,.room.active{background:#25105a;color:#fff}.room span:last-child{margin-left:auto;color:#9ca3af;font-size:13px}.userbox{position:absolute;bottom:18px;left:18px;right:18px;background:#11182a;border:1px solid #23304a;border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:50%;background:#141b2d}.status{color:#22c55e;font-size:12px}.main{padding:16px 18px 28px;overflow:auto}.topbar{height:54px;display:flex;align-items:center;gap:16px;margin-bottom:16px}.search{flex:1;background:#0d1424;border:1px solid #1e2840;border-radius:12px;padding:14px 18px;color:#aaa}.login input,.composer input,.announce-box input,.announce-box textarea{width:100%;background:#101727;border:1px solid #26334f;color:white;padding:13px;border-radius:12px;outline:none}.btn{border:0;border-radius:12px;background:linear-gradient(135deg,#7c3cff,#9333ea);color:white;font-weight:800;padding:13px 18px;cursor:pointer}.btn.ghost{background:#111827;border:1px solid #31405f}.hero{min-height:260px;border:1px solid #1f2a43;border-radius:18px;background:linear-gradient(90deg,#090d18 0%,#13072d 45%,#00000033),url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1300&auto=format&fit=crop') center/cover;display:flex;align-items:center;padding:34px;margin-bottom:18px;box-shadow:0 20px 60px #0008}.hero h1{font-size:45px;line-height:1;margin:10px 0}.hero p{color:#c7c9d5;font-size:17px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.card{background:#0b1120;border:1px solid #1e2840;border-radius:14px;padding:18px;box-shadow:0 12px 30px #0004}.stat{display:flex;align-items:center;gap:14px}.bubble{width:48px;height:48px;border-radius:50%;background:#25105a;display:grid;place-items:center;font-size:22px}.grid-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-weight:800}.games{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:14px}.game{background:#101827;border-radius:12px;overflow:hidden;border:1px solid #1d2940}.game img{width:100%;height:105px;object-fit:cover;display:block}.game div{padding:10px}.muted{color:#99a1b3;font-size:13px}.event{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:center;border-top:1px solid #1e2840;padding:14px 0}.event .pic{width:76px;height:76px;border-radius:12px;background:linear-gradient(135deg,#7c3cff,#e11d48);display:grid;place-items:center;font-size:30px}.panel{background:#0b1120;border:1px solid #1e2840;border-radius:16px;margin-bottom:16px;overflow:hidden}.panel h3{font-size:15px;margin:0;padding:16px;border-bottom:1px solid #1e2840}.chat{height:350px;overflow:auto;padding:14px}.msg{display:flex;gap:10px;margin-bottom:14px}.msg.system{color:#a78bfa;font-size:13px}.msg .name{color:#c084fc;font-weight:800}.composer{display:flex;gap:8px;padding:12px;border-top:1px solid #1e2840}.composer input{flex:1}.rank{display:flex;align-items:center;gap:12px;padding:12px 16px}.rank .pos{width:28px;height:28px;border-radius:50%;background:#191f32;display:grid;place-items:center;color:#facc15}.rank .xp{margin-left:auto;color:#c4c7d1}.online{display:flex;gap:8px;flex-wrap:wrap;padding:16px}.online img{width:36px;height:36px;border-radius:50%;border:2px solid #22c55e}.announce-box{display:grid;gap:8px;padding:14px}.ann{padding:14px;border-top:1px solid #1e2840}.ann b{color:#f5f3ff}.hide{display:none!important}@media(max-width:1100px){.app{grid-template-columns:1fr}.side,.right{position:relative;height:auto;border:0}.stats{grid-template-columns:repeat(2,1fr)}.games{grid-template-columns:repeat(2,1fr)}.userbox{position:static;margin-top:18px}}
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ANTIDOTE Community</title>
+<script src="/socket.io/socket.io.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:#050711;color:#fff;overflow-x:hidden}.app{display:grid;grid-template-columns:250px 1fr 430px;min-height:100vh;background:radial-gradient(circle at 50% 0,#32106b55,transparent 35%),#050711}.side,.right{background:#0a0f1d;border-color:#1e2840}.side{border-right:1px solid #1e2840;padding:18px;position:sticky;top:0;height:100vh}.right{border-left:1px solid #1e2840;padding:18px;height:100vh;overflow:auto}.logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:24px;margin-bottom:24px}.mark{width:42px;height:42px;background:linear-gradient(135deg,#7c3cff,#d946ef);border-radius:14px;display:grid;place-items:center;box-shadow:0 0 30px #8b5cf666}.purple{color:#a855f7}.green{color:#22c55e}.section-title{font-size:12px;color:#8b93a7;margin:22px 0 12px;text-transform:uppercase;letter-spacing:.08em}.nav,.room{display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;color:#d5d8e5;cursor:pointer;transition:.2s}.nav:hover,.room:hover,.nav.active,.room.active{background:#25105a;color:#fff}.room span:last-child{margin-left:auto;color:#9ca3af;font-size:13px}.voice-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.userbox{position:absolute;bottom:18px;left:18px;right:18px;background:#11182a;border:1px solid #23304a;border-radius:16px;padding:12px;display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:50%;background:#141b2d}.status{color:#22c55e;font-size:12px}.main{padding:16px 18px 28px;overflow:auto}.topbar{height:54px;display:flex;align-items:center;gap:16px;margin-bottom:16px}.search{flex:1;background:#0d1424;border:1px solid #1e2840;border-radius:12px;padding:14px 18px;color:#aaa}.login input,.composer input,.announce-box input,.announce-box textarea{width:100%;background:#101727;border:1px solid #26334f;color:white;padding:13px;border-radius:12px;outline:none}.btn{border:0;border-radius:12px;background:linear-gradient(135deg,#7c3cff,#9333ea);color:white;font-weight:800;padding:13px 18px;cursor:pointer}.btn:hover{filter:brightness(1.1)}.btn.ghost{background:#111827;border:1px solid #31405f}.btn.danger{background:#7f1d1d}.hero{min-height:260px;border:1px solid #1f2a43;border-radius:18px;background:linear-gradient(90deg,#090d18 0%,#13072d 45%,#00000033),url('https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1300&auto=format&fit=crop') center/cover;display:flex;align-items:center;padding:34px;margin-bottom:18px;box-shadow:0 20px 60px #0008}.hero h1{font-size:45px;line-height:1;margin:10px 0}.hero p{color:#c7c9d5;font-size:17px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.card{background:#0b1120;border:1px solid #1e2840;border-radius:14px;padding:18px;box-shadow:0 12px 30px #0004}.stat{display:flex;align-items:center;gap:14px}.bubble{width:48px;height:48px;border-radius:50%;background:#25105a;display:grid;place-items:center;font-size:22px}.grid-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-weight:800}.games{display:grid;grid-template-columns:repeat(5,minmax(120px,1fr));gap:14px}.game{background:#101827;border-radius:12px;overflow:hidden;border:1px solid #1d2940}.game img{width:100%;height:105px;object-fit:cover;display:block}.game div{padding:10px}.muted{color:#99a1b3;font-size:13px}.event{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:center;border-top:1px solid #1e2840;padding:14px 0}.event .pic{width:76px;height:76px;border-radius:12px;background:linear-gradient(135deg,#7c3cff,#e11d48);display:grid;place-items:center;font-size:30px}.panel{background:#0b1120;border:1px solid #1e2840;border-radius:16px;margin-bottom:16px;overflow:hidden}.panel h3{font-size:15px;margin:0;padding:16px;border-bottom:1px solid #1e2840}.chat{height:350px;overflow:auto;padding:14px}.msg{display:flex;gap:10px;margin-bottom:14px}.msg.system{color:#a78bfa;font-size:13px}.msg .name{color:#c084fc;font-weight:800}.composer{display:flex;gap:8px;padding:12px;border-top:1px solid #1e2840}.composer input{flex:1}.rank{display:flex;align-items:center;gap:12px;padding:12px 16px}.rank .pos{width:28px;height:28px;border-radius:50%;background:#191f32;display:grid;place-items:center;color:#facc15}.rank .xp{margin-left:auto;color:#c4c7d1}.online{display:flex;gap:8px;flex-wrap:wrap;padding:16px}.online img{width:36px;height:36px;border-radius:50%;border:2px solid #22c55e}.announce-box{display:grid;gap:8px;padding:14px}.ann{padding:14px;border-top:1px solid #1e2840}.ann b{color:#f5f3ff}.voice-live{padding:14px}.pill{padding:10px 12px;border-radius:999px;background:#111827;border:1px solid #283750;display:inline-flex;gap:8px;align-items:center;margin:5px}.hide{display:none!important}@media(max-width:1100px){.app{grid-template-columns:1fr}.side,.right{position:relative;height:auto;border:0}.stats{grid-template-columns:repeat(2,1fr)}.games{grid-template-columns:repeat(2,1fr)}.userbox{position:static;margin-top:18px}}
+</style>
 </head>
 <body>
-  <div class="app">
-    <aside class="side">
-      <div class="logo"><div class="mark">A</div><div>ANTIDOTE<br><small class="purple">COMMUNITY</small></div></div>
-      <div class="section-title">Servidores</div>
-      <div class="nav active" onclick="showTab('home')">💜 ANTIDOTE Community</div>
-      <div class="nav" onclick="showTab('games')">🎮 Zona Gaming</div>
-      <div class="nav" onclick="showTab('announcements')">📢 Anuncios</div>
-      <div class="nav" onclick="showTab('ranking')">🏆 Ranking</div>
-      <div class="section-title">Canales de voz</div>
-      <div id="rooms"></div>
-      <button class="btn ghost" style="width:100%;margin-top:10px" onclick="leaveRoom()">Salir de voz</button>
-      <div class="userbox"><img id="meAvatar" class="avatar"><div><b id="meName">Invitado</b><div class="status">● En línea</div></div></div>
-    </aside>
-
-    <main class="main">
-      <div class="topbar"><input class="search" placeholder="Buscar usuarios, salas, juegos..." oninput="filterAll(this.value)"><button class="btn" onclick="openLogin()">Cambiar nombre</button></div>
-      <section id="homeTab">
-        <div class="hero"><div><div>BIENVENIDO A</div><h1><span class="purple">ANTIDOTE</span> COMMUNITY</h1><p>Conecta, juega, habla por canales, mira el top y participa en eventos.</p><button class="btn" onclick="sendBot('¿Quién para jugar ahora? 🎮')">Buscar squad</button> <button class="btn ghost" onclick="showTab('announcements')">Ver anuncios</button></div></div>
-        <div class="stats"><div class="card stat"><div class="bubble">👥</div><div><h2 id="totalMembers">0</h2><span class="muted">Miembros totales</span></div></div><div class="card stat"><div class="bubble">🟢</div><div><h2 id="onlineNow">0</h2><span class="muted">En línea ahora</span></div></div><div class="card stat"><div class="bubble">🎙️</div><div><h2 id="voiceCount">0</h2><span class="muted">Salas de voz</span></div></div><div class="card stat"><div class="bubble">🕹️</div><div><h2 id="activeGames">0</h2><span class="muted">Juegos activos</span></div></div></div>
-        <div class="card"><div class="grid-title">Juegos populares <span class="purple">Ver todos</span></div><div class="games" id="gamesList"></div></div>
-        <div class="card" style="margin-top:18px"><div class="grid-title">Eventos próximos <span class="purple">Ver todos</span></div><div id="eventsList"></div></div>
-      </section>
-      <section id="gamesTab" class="hide"><div class="card"><h2>Zona Gaming</h2><div class="games" id="gamesList2"></div></div></section>
-      <section id="announcementsTab" class="hide"><div class="card"><h2>Crear anuncio</h2><div class="announce-box"><input id="annTitle" placeholder="Título del anuncio"><textarea id="annBody" placeholder="Escribe el anuncio..."></textarea><button class="btn" onclick="createAnnouncement()">Publicar anuncio</button></div></div><div class="panel" style="margin-top:16px"><h3>Anuncios publicados</h3><div id="annList"></div></div></section>
-      <section id="rankingTab" class="hide"><div class="panel"><h3>Top activos</h3><div id="rankFull"></div></div></section>
-    </main>
-
-    <aside class="right">
-      <div class="panel"><h3>CHAT GLOBAL</h3><div class="chat" id="chat"></div><div class="composer"><input id="msg" placeholder="Escribe un mensaje..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">➤</button></div></div>
-      <div class="panel"><h3>TOP ACTIVOS</h3><div id="rankSide"></div></div>
-      <div class="panel"><h3>MIEMBROS EN LÍNEA</h3><div class="online" id="onlineList"></div></div>
-    </aside>
-  </div>
-
-  <div id="login" class="login" style="position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:9">
-    <div class="card" style="width:min(420px,92vw)"><h2>Entrar a ANTIDOTE</h2><p class="muted">Pon tu nombre para aparecer en el chat, top y canales.</p><input id="nameInput" placeholder="Tu nombre"><button class="btn" style="width:100%;margin-top:12px" onclick="login()">Entrar</button></div>
-  </div>
-
-  <script>
-    const socket = io();
-    let me = localStorage.getItem('antidoteName') || '';
-    let state = {};
-    if(me) start(me);
-    function login(){ const n=document.getElementById('nameInput').value.trim()||'Invitado'; localStorage.setItem('antidoteName',n); start(n); }
-    function start(n){ me=n; document.getElementById('login').style.display='none'; document.getElementById('meName').textContent=n; document.getElementById('meAvatar').src='https://api.dicebear.com/8.x/adventurer/svg?seed='+encodeURIComponent(n); socket.emit('join', n); }
-    function openLogin(){ document.getElementById('login').style.display='grid'; }
-    socket.on('notice', alert);
-    socket.on('state', s => { state=s; render(); });
-    function render(){
-      totalMembers.textContent=state.stats.totalMembers.toLocaleString(); onlineNow.textContent=state.stats.online; voiceCount.textContent=state.stats.voiceRooms; activeGames.textContent=state.stats.activeGames;
-      rooms.innerHTML = state.rooms.map(r=>`<div class="room ${state.users.find(u=>u.name===me&&u.room===r.id)?'active':''}" onclick="joinRoom('${r.id}')"><span>${r.icon}</span><b>${r.name}</b><span>${r.count}/${r.limit}</span></div>`).join('');
-      const gameHtml = state.games.map(g=>`<div class="game"><img src="${g.img}"><div><b>${g.name}</b><br><span class="muted">${g.players.toLocaleString()} jugando</span></div></div>`).join(''); gamesList.innerHTML=gameHtml; gamesList2.innerHTML=gameHtml;
-      eventsList.innerHTML = state.events.map(e=>`<div class="event"><div class="pic">🎮</div><div><b>${e.title}</b><p class="muted">${e.desc}</p><span class="muted">📅 ${e.date} &nbsp; 🕒 ${e.time} &nbsp; 👥 ${e.participants}</span></div><button class="btn" onclick="sendBot('Me apunté a ${e.title}')">Participar</button></div>`).join('');
-      chat.innerHTML = state.messages.map(m=> m.system?`<div class="msg system">${m.text}</div>`:`<div class="msg"><img class="avatar" src="${m.avatar}"><div><div><span class="name">${m.user}</span> <span class="muted">${m.time}</span></div><div>${m.text}</div></div></div>`).join(''); chat.scrollTop=chat.scrollHeight;
-      const rank = state.top.map((u,i)=>`<div class="rank"><div class="pos">${i+1}</div><img class="avatar" src="${u.avatar}"><div><b>${u.name}${i===0?' 👑':''}</b><div class="muted">Nivel ${u.level}</div></div><div class="xp">${u.xp} XP</div></div>`).join(''); rankSide.innerHTML=rank; rankFull.innerHTML=rank;
-      onlineList.innerHTML = state.users.map(u=>`<img title="${u.name}" src="${u.avatar}">`).join('') || '<span class="muted">No hay usuarios todavía</span>';
-      annList.innerHTML = state.announcements.map(a=>`<div class="ann"><b>${a.pin?'📌 ':''}${a.title}</b><p class="muted">${a.body}</p>${a.by?`<small>Por ${a.by}</small>`:''}</div>`).join('');
-    }
-    function sendChat(){ const input=document.getElementById('msg'); socket.emit('chat', input.value); input.value=''; }
-    function sendBot(t){ socket.emit('chat', t); }
-    function joinRoom(id){ socket.emit('joinRoom', id); }
-    function leaveRoom(){ socket.emit('leaveRoom'); }
-    function createAnnouncement(){ socket.emit('announce', { title: annTitle.value, body: annBody.value }); annTitle.value=''; annBody.value=''; }
-    function showTab(tab){ ['home','games','announcements','ranking'].forEach(t=>document.getElementById(t+'Tab').classList.toggle('hide',t!==tab)); document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active')); }
-    function filterAll(q){ q=q.toLowerCase(); document.querySelectorAll('.game,.rank,.ann,.room').forEach(el=>el.style.display=el.textContent.toLowerCase().includes(q)?'':'none'); }
-  </script>
+<div class="app">
+  <aside class="side">
+    <div class="logo"><div class="mark">A</div><div>ANTIDOTE<br><small class="purple">COMMUNITY</small></div></div>
+    <div class="section-title">Servidores</div>
+    <div class="nav active" onclick="showTab('home')">💜 ANTIDOTE Community</div>
+    <div class="nav" onclick="showTab('games')">🎮 Zona Gaming</div>
+    <div class="nav" onclick="showTab('announcements')">📢 Anuncios</div>
+    <div class="nav" onclick="showTab('ranking')">🏆 Ranking</div>
+    <div class="section-title">Canales de voz reales</div>
+    <div id="rooms"></div>
+    <div class="voice-actions"><button class="btn ghost" onclick="toggleMute()" id="muteBtn">Mutear</button><button class="btn danger" onclick="leaveRoom()">Salir</button></div>
+    <div class="userbox"><img id="meAvatar" class="avatar"><div><b id="meName">Invitado</b><div class="status" id="voiceStatus">● En línea</div></div></div>
+  </aside>
+  <main class="main">
+    <div class="topbar"><input class="search" placeholder="Buscar usuarios, salas, juegos..." oninput="filterAll(this.value)"><button class="btn" onclick="openLogin()">Cambiar nombre</button></div>
+    <section id="homeTab">
+      <div class="hero"><div><div>BIENVENIDO A</div><h1><span class="purple">ANTIDOTE</span> COMMUNITY</h1><p>Chat en vivo, canales de voz reales, top activos, anuncios, eventos y juegos.</p><button class="btn" onclick="sendBot('¿Quién para jugar ahora? 🎮')">Buscar squad</button> <button class="btn ghost" onclick="showTab('announcements')">Ver anuncios</button></div></div>
+      <div class="stats"><div class="card stat"><div class="bubble">👥</div><div><h2 id="totalMembers">0</h2><span class="muted">Miembros totales</span></div></div><div class="card stat"><div class="bubble">🟢</div><div><h2 id="onlineNow">0</h2><span class="muted">En línea ahora</span></div></div><div class="card stat"><div class="bubble">🎙️</div><div><h2 id="voiceCount">0</h2><span class="muted">Salas de voz</span></div></div><div class="card stat"><div class="bubble">🕹️</div><div><h2 id="activeGames">0</h2><span class="muted">Juegos activos</span></div></div></div>
+      <div class="card"><div class="grid-title">Juegos populares <span class="purple">Ver todos</span></div><div class="games" id="gamesList"></div></div>
+      <div class="card" style="margin-top:18px"><div class="grid-title">Eventos próximos <span class="purple">Ver todos</span></div><div id="eventsList"></div></div>
+    </section>
+    <section id="gamesTab" class="hide"><div class="card"><h2>Zona Gaming</h2><div class="games" id="gamesList2"></div></div></section>
+    <section id="announcementsTab" class="hide"><div class="card"><h2>Crear anuncio</h2><div class="announce-box"><input id="annTitle" placeholder="Título del anuncio"><textarea id="annBody" placeholder="Escribe el anuncio..."></textarea><button class="btn" onclick="createAnnouncement()">Publicar anuncio</button></div></div><div class="panel" style="margin-top:16px"><h3>Anuncios publicados</h3><div id="annList"></div></div></section>
+    <section id="rankingTab" class="hide"><div class="panel"><h3>Top activos</h3><div id="rankFull"></div></div></section>
+  </main>
+  <aside class="right">
+    <div class="panel"><h3>CHAT GLOBAL</h3><div class="chat" id="chat"></div><div class="composer"><input id="msg" placeholder="Escribe un mensaje..." onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">➤</button></div></div>
+    <div class="panel"><h3>VOZ ACTIVA</h3><div class="voice-live"><div id="currentRoom" class="muted">No estás en una sala</div><div id="voiceUsers"></div><div id="audios"></div></div></div>
+    <div class="panel"><h3>TOP ACTIVOS</h3><div id="rankSide"></div></div>
+    <div class="panel"><h3>MIEMBROS EN LÍNEA</h3><div class="online" id="onlineList"></div></div>
+  </aside>
+</div>
+<div id="login" class="login" style="position:fixed;inset:0;background:#000b;display:grid;place-items:center;z-index:9"><div class="card" style="width:min(420px,92vw)"><h2>Entrar a ANTIDOTE</h2><p class="muted">Pon tu nombre para aparecer en el chat, top y canales.</p><input id="nameInput" placeholder="Tu nombre"><button class="btn" style="width:100%;margin-top:12px" onclick="login()">Entrar</button></div></div>
+<script>
+const socket=io();let me=localStorage.getItem('antidoteName')||'',state={},currentRoom=null,localStream=null,muted=false,peers={};
+const rtcConfig={iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'}]};
+if(me) start(me);
+function login(){const n=document.getElementById('nameInput').value.trim()||'Invitado';localStorage.setItem('antidoteName',n);location.reload()}
+function start(n){me=n;loginBox(false);meName.textContent=n;meAvatar.src=avatar(n);socket.emit('join',n)}
+function loginBox(show){document.getElementById('login').style.display=show?'grid':'none'}
+function openLogin(){loginBox(true)}
+function avatar(n){return 'https://api.dicebear.com/8.x/adventurer/svg?seed='+encodeURIComponent(n)}
+socket.on('notice',alert);socket.on('state',s=>{state=s;render()});
+function render(){totalMembers.textContent=state.stats.totalMembers.toLocaleString();onlineNow.textContent=state.stats.online;voiceCount.textContent=state.stats.voiceRooms;activeGames.textContent=state.stats.activeGames;
+rooms.innerHTML=state.rooms.map(r=>`<div class="room ${currentRoom===r.id?'active':''}" onclick="joinRoom('${r.id}')"><span>${r.icon}</span><b>${r.name}</b><span>${r.count}/${r.limit}</span></div>`).join('');
+const gameHtml=state.games.map(g=>`<div class="game"><img src="${g.img}"><div><b>${g.name}</b><br><span class="muted">${g.players.toLocaleString()} jugando</span></div></div>`).join('');gamesList.innerHTML=gameHtml;gamesList2.innerHTML=gameHtml;
+eventsList.innerHTML=state.events.map(e=>`<div class="event"><div class="pic">🎮</div><div><b>${e.title}</b><p class="muted">${e.desc}</p><span class="muted">📅 ${e.date} &nbsp; 🕒 ${e.time} &nbsp; 👥 ${e.participants}</span></div><button class="btn" onclick="sendBot('Me apunté a ${e.title}')">Participar</button></div>`).join('');
+chat.innerHTML=state.messages.map(m=>m.system?`<div class="msg system">${m.text}</div>`:`<div class="msg"><img class="avatar" src="${m.avatar}"><div><div><span class="name">${m.user}</span> <span class="muted">${m.time}</span></div><div>${m.text}</div></div></div>`).join('');chat.scrollTop=chat.scrollHeight;
+const rank=state.top.map((u,i)=>`<div class="rank"><div class="pos">${i+1}</div><img class="avatar" src="${u.avatar}"><div><b>${u.name}${i===0?' 👑':''}</b><div class="muted">Nivel ${u.level}</div></div><div class="xp">${u.xp} XP</div></div>`).join('');rankSide.innerHTML=rank;rankFull.innerHTML=rank;
+onlineList.innerHTML=state.users.map(u=>`<img title="${u.name}" src="${u.avatar}">`).join('')||'<span class="muted">No hay usuarios todavía</span>';
+annList.innerHTML=state.announcements.map(a=>`<div class="ann"><b>${a.pin?'📌 ':''}${a.title}</b><p class="muted">${a.body}</p>${a.by?`<small>Por ${a.by}</small>`:''}</div>`).join('');
+const ru=state.users.filter(u=>u.room===currentRoom);voiceUsers.innerHTML=ru.map(u=>`<span class="pill">${u.muted?'🔇':'🎙️'} ${u.name}</span>`).join('');currentRoomEl();}
+function currentRoomEl(){let r=state.rooms?.find(x=>x.id===currentRoom);currentRoom.textContent=r?`Conectado en ${r.name}`:'No estás en una sala';voiceStatus.textContent=r?'● En voz: '+r.name:'● En línea'}
+function sendChat(){socket.emit('chat',msg.value);msg.value=''}function sendBot(t){socket.emit('chat',t)}
+async function joinRoom(id){try{if(currentRoom===id)return;if(!localStream)localStream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});closePeers();currentRoom=id;socket.emit('joinRoom',id);render()}catch(e){alert('Activa el permiso del micrófono para entrar a voz.')}}
+function leaveRoom(){socket.emit('leaveRoom');currentRoom=null;closePeers();if(localStream){localStream.getTracks().forEach(t=>t.stop());localStream=null}render()}
+function toggleMute(){muted=!muted;if(localStream)localStream.getAudioTracks().forEach(t=>t.enabled=!muted);muteBtn.textContent=muted?'Desmutear':'Mutear';socket.emit('toggleMute',muted)}
+function closePeers(){Object.values(peers).forEach(pc=>pc.close());peers={};audios.innerHTML=''}
+function newPeer(id,initiator){const pc=new RTCPeerConnection(rtcConfig);peers[id]=pc;if(localStream)localStream.getTracks().forEach(t=>pc.addTrack(t,localStream));pc.onicecandidate=e=>{if(e.candidate)socket.emit('webrtc-ice',{to:id,candidate:e.candidate})};pc.ontrack=e=>{let a=document.getElementById('audio-'+id);if(!a){a=document.createElement('audio');a.id='audio-'+id;a.autoplay=true;audios.appendChild(a)}a.srcObject=e.streams[0]};if(initiator)pc.onnegotiationneeded=async()=>{const offer=await pc.createOffer();await pc.setLocalDescription(offer);socket.emit('webrtc-offer',{to:id,offer})};return pc}
+socket.on('voicePeers',list=>list.forEach(u=>newPeer(u.id,true)));socket.on('voiceUserJoined',u=>{});socket.on('voiceUserLeft',id=>{if(peers[id]){peers[id].close();delete peers[id]}document.getElementById('audio-'+id)?.remove()});
+socket.on('webrtc-offer',async({from,offer})=>{let pc=peers[from]||newPeer(from,false);await pc.setRemoteDescription(new RTCSessionDescription(offer));const ans=await pc.createAnswer();await pc.setLocalDescription(ans);socket.emit('webrtc-answer',{to:from,answer:ans})});
+socket.on('webrtc-answer',async({from,answer})=>{if(peers[from])await peers[from].setRemoteDescription(new RTCSessionDescription(answer))});socket.on('webrtc-ice',async({from,candidate})=>{if(peers[from])try{await peers[from].addIceCandidate(new RTCIceCandidate(candidate))}catch(e){}});
+function createAnnouncement(){socket.emit('announce',{title:annTitle.value,body:annBody.value});annTitle.value='';annBody.value=''}
+function showTab(tab){['home','games','announcements','ranking'].forEach(t=>document.getElementById(t+'Tab').classList.toggle('hide',t!==tab));document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));event?.currentTarget?.classList?.add('active')}
+function filterAll(q){q=q.toLowerCase();document.querySelectorAll('.game,.rank,.ann,.room').forEach(el=>el.style.display=el.textContent.toLowerCase().includes(q)?'':'')}
+</script>
 </body>
 </html>
